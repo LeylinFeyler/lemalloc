@@ -1,6 +1,10 @@
-CFLAGS= -Wall -Wextra -Werror -Wpedantic -std=c11 -ggdb
+CC=gcc
+CFLAGS=-Wall -Wextra -Werror -Wpedantic -g
 
-CC = gcc
+SRC=$(shell find src -name "*.c")
 
-heap: main.c
-	$(CC) $(CFLAGS) -o heap main.c 
+lecurl:
+	clear && $(CC) $(CFLAGS) $(SRC) -o heap -lm
+
+clean:
+	rm -f heap
